@@ -14,19 +14,11 @@
  * limitations under the License.
  */
 import z from 'zod';
-import { MediaPartSchema, TextPartSchema } from './parts';
+import { DocumentPartSchema } from './parts';
 
 //
 // IMPORTANT: Keep this file in sync with genkit/ai/src/document.ts!
 //
-
-// Disclaimer: genkit/js/ai/document.ts defines the following schema, type pair
-// as PartSchema and Part, respectively. genkit-tools cannot retain those names
-// due to it clashing with similar schema in model.ts, and genkit-tools
-// exporting all types at root. We use a different name here and updated
-// coresponding the imports.
-export const DocumentPartSchema = z.union([TextPartSchema, MediaPartSchema]);
-export type DocumentPart = z.infer<typeof DocumentPartSchema>;
 
 export const DocumentDataSchema = z.object({
   content: z.array(DocumentPartSchema),
